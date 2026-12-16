@@ -41,7 +41,7 @@ nav .bar{max-width:1240px;margin:0 auto;padding:0 16px;display:flex;justify-cont
 .menu{display:flex;gap:6px;background:var(--ink);padding:6px;border-radius:999px}
 .menu a{color:var(--white);text-decoration:none;font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
 .menu a:hover{background:var(--lime);color:var(--ink)}
-@media (max-width:640px){.menu a.opt{display:none}}
+@media (max-width:640px){.menu a.opt{display:none}.menu a{font-size:14px;padding:8px 10px}.logo{font-size:16px;padding:9px 13px}}
 
 /* ---------- hero ---------- */
 .hero{background:var(--blue);color:var(--white);min-height:100vh;min-height:100svh;position:relative;overflow:hidden;
@@ -171,6 +171,46 @@ h2{font-size:clamp(44px,7vw,104px);font-weight:800;letter-spacing:-.04em;line-he
 .picker button[aria-pressed="true"]{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:640px){.picker{padding:6px 8px;gap:6px;right:10px;bottom:10px}.picker span{display:none}.picker button{width:22px;height:22px}}
 
+/* cursos */
+.cursos .clist{display:flex;flex-direction:column;gap:26px;margin-top:48px}
+.curso{position:relative;border:3px solid var(--ink);border-radius:28px;padding:34px;box-shadow:8px 8px 0 var(--ink);display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;
+  color:inherit;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.curso:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 var(--ink)}
+.curso.free{background:var(--lime)} .curso.pro{background:var(--blue);color:var(--white);grid-template-columns:1fr auto;align-items:center}
+.curso .info{display:flex;flex-direction:column;gap:16px;position:relative;z-index:1}
+.curso .badge{align-self:flex-start;font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:7px 12px;border-radius:999px;background:var(--ink);color:var(--lime)}
+.curso.pro .badge{background:var(--white);color:var(--ink)}
+.curso h3{font-size:clamp(36px,4.2vw,58px);font-weight:800;letter-spacing:-.04em;line-height:.95}
+.curso p{font-size:18px;line-height:1.45}
+.curso ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.curso li{font-family:var(--mono);font-size:12.5px;padding:6px 10px;border-radius:8px;background:rgba(16,16,20,.08)}
+.curso.pro li{background:rgba(255,255,255,.16)}
+.go{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font-weight:800;font-size:17px;padding:14px 22px;border-radius:999px;background:var(--ink);color:var(--lime);
+  border:2px solid var(--ink);text-decoration:none;transition:transform .15s}
+.go:hover{transform:translateY(-2px)}
+.go.alt{background:transparent;color:var(--ink)}
+.curso.pro .go{background:var(--lime);color:var(--ink)}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+
+/* vista previa estilo GitHub */
+.gh{background:#fff;color:#1F2328;border:3px solid var(--ink);border-radius:18px;overflow:hidden;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  text-decoration:none;display:flex;flex-direction:column;transform:rotate(1.2deg);transition:transform .35s cubic-bezier(.2,1.3,.4,1);box-shadow:6px 6px 0 var(--ink)}
+.gh:hover{transform:rotate(0) scale(1.015)}
+.gh .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#F6F8FA;border-bottom:1px solid #D1D9E0}
+.gh .dots{display:flex;gap:6px}.gh .dots i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.gh .dots i:nth-child(2){background:#FEBC2E}.gh .dots i:nth-child(3){background:#28C840}
+.gh .url{flex:1;font-size:12px;color:#59636E;background:#fff;border:1px solid #D1D9E0;border-radius:6px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gh .repo{display:flex;align-items:center;gap:8px;padding:14px 16px 10px;font-size:17px;flex-wrap:wrap}
+.gh .repo svg{width:16px;height:16px;fill:#59636E;flex:none}
+.gh .repo b{color:#0969DA;font-weight:600}
+.gh .pub{font-size:12px;border:1px solid #D1D9E0;border-radius:999px;padding:1px 8px;color:#59636E}
+.gh .ban{margin:0 16px;border-radius:10px;overflow:hidden;border:1px solid #D1D9E0}
+.gh .ban img{width:100%;display:block}
+.gh .desc{font-size:14px;line-height:1.45;color:#1F2328;padding:12px 16px 0}
+.gh .meta{display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px 16px;font-size:13px;color:#59636E}
+.gh .meta span{display:inline-flex;align-items:center;gap:5px}
+.gh .meta .lang::before{content:"";width:11px;height:11px;border-radius:50%;background:#DA5B0B}
+@media (max-width:900px){.curso,.curso.pro{grid-template-columns:1fr}.gh{transform:none}}
+
 /* stack */
 .stack{padding-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
@@ -215,6 +255,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <a class="logo" href="#inicio">bryan.</a>
     <div class="menu">
       <a href="#proyectos">Proyectos</a>
+      <a href="#cursos">Cursos</a>
       <a class="opt" href="#sobre-mi">Sobre mí</a>
       <a class="opt" href="#servicios">Lo que hago</a>
       <a href="#contacto">Contacto</a>
@@ -254,7 +295,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <h1><span class="w">Código</span> <span class="w">que</span><br><span class="w">entiende</span> <span class="w">el campo.</span></h1>
     <div class="sub">
       <p>Estudiante de <b>Ingeniería Agronómica</b> en la UNTRM. Construyo paquetes R, apps y visión artificial para el agro, y enseño programación en español a más de 1.700 personas.</p>
-      <a class="btn" href="#proyectos">Ver proyectos ↓</a>
+      <span style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#proyectos">Ver proyectos ↓</a><a class="btn" href="#cursos" style="background:var(--white)">Cursos gratis</a></span>
     </div>
   </div>
 </header>
@@ -370,6 +411,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </section>
 
+<!-- ================= CURSOS ================= -->
+<section class="cursos" id="cursos">
+  <div class="wrap">
+    <span class="kicker mono rv">Cursos</span>
+    <h2 class="rv">Aprende<br>conmigo.</h2>
+    <div class="clist" id="clist"></div>
+  </div>
+</section>
+
 <!-- ================= STACK ================= -->
 <section class="stack">
   <div class="wrap">
@@ -391,7 +441,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <a href="https://github.com/bryanchavez03" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.instagram.com/bryancode.pe/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://orcid.org/0009-0008-9446-3351" target="_blank" rel="noopener">ORCID</a>
-      <a href="links.html">Todos mis links</a>
     </div>
   </div>
 </section>
@@ -399,8 +448,59 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="wrap"><span>© 2026 Bryan Chávez Velaisosa</span><span>Hecho en Chachapoyas, Perú</span></div>
 </footer>
 
+<script src="cursos.js"></script>
 <script>
 (() => {
+  // ---------- Cursos (datos en cursos.js) ----------
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const lista = document.getElementById('clist');
+  const ICON_REPO = '<svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8Z"/></svg>';
+  (window.CURSOS || []).forEach((c, i) => {
+    const temas = (c.temas || []).map(t => `<li>${esc(t)}</li>`).join('');
+    const el = document.createElement('article');
+    if (c.tipo === 'gratis' && c.repo) {
+      const url = 'https://github.com/' + c.repo, [usr, nom] = c.repo.split('/');
+      const img = c.imagen || `https://opengraph.githubassets.com/1/${c.repo}`;
+      el.className = 'curso free rv';
+      el.innerHTML = `
+        <div class="info">
+          <span class="badge">Gratis · disponible</span>
+          <h3>${esc(c.titulo)}</h3><p>${esc(c.descripcion)}</p><ul>${temas}</ul>
+          <div class="acciones">
+            ${c.colab ? `<a class="go" href="${esc(c.colab)}" target="_blank" rel="noopener">Empezar en Colab ↗</a>` : ''}
+            <a class="go ${c.colab ? 'alt' : ''}" href="${url}" target="_blank" rel="noopener">Ver en GitHub ↗</a>
+          </div>
+        </div>
+        <a class="gh" href="${url}" target="_blank" rel="noopener" aria-label="Abrir ${esc(c.titulo)} en GitHub">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">github.com/${esc(c.repo)}</span></div>
+          <div class="repo">${ICON_REPO}<span>${esc(usr)} / <b>${esc(nom)}</b></span><span class="pub">Public</span></div>
+          <div class="ban"><img src="${esc(img)}" alt="Vista previa de ${esc(c.titulo)}" loading="lazy" onerror="this.parentNode.remove()"></div>
+          <p class="desc" data-f="desc">${esc(c.descripcion)}</p>
+          <div class="meta"><span class="lang" data-f="lang">Código</span><span data-f="stars">★ –</span><span data-f="forks">⑂ –</span><span data-f="lic"></span></div>
+        </a>`;
+      // datos reales del repositorio
+      fetch('https://api.github.com/repos/' + c.repo).then(r => r.ok ? r.json() : null).then(d => {
+        if (!d) return; const q = f => el.querySelector(`[data-f="${f}"]`);
+        if (d.description) q('desc').textContent = d.description;
+        q('lang').textContent = d.language || 'Código';
+        q('stars').textContent = '★ ' + d.stargazers_count;
+        q('forks').textContent = '⑂ ' + d.forks_count;
+        q('lic').textContent = d.license?.spdx_id && d.license.spdx_id !== 'NOASSERTION' ? d.license.spdx_id : '';
+      }).catch(() => {});
+    } else {
+      const link = c.plataforma || 'https://ig.me/m/bryancode.pe';
+      const txt = c.plataforma ? 'Ir a la plataforma ↗' : 'Unirme a la lista de espera ↗';
+      el.className = 'curso pro rv';
+      el.innerHTML = `
+        <div class="info">
+          <span class="badge">${esc(c.estado || 'Curso de pago')}</span>
+          <h3>${esc(c.titulo)}</h3><p>${esc(c.descripcion)}</p><ul>${temas}</ul>
+        </div>
+        <a class="go" href="${esc(link)}" target="_blank" rel="noopener">${txt}</a>`;
+    }
+    lista.appendChild(el);
+  });
+
   const fine = matchMedia('(pointer:fine)').matches;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
