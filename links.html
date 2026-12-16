@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bryan Code · Links</title>
+<meta name="description" content="Cursos gratis, recursos y redes de Bryan Code (@bryancode.pe): programación, IA y agrotech en español.">
+<meta property="og:title" content="Bryan Code · Cursos y recursos">
+<meta property="og:description" content="Programación, IA y agrotech en español. Cursos gratis en GitHub.">
+<meta name="theme-color" content="#07111F">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2307111F'/><text x='50' y='67' font-size='52' text-anchor='middle' font-family='Arial' font-weight='800' fill='%234ADE80'>BC</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07111F; --bg2:#0D2A22; --card:#0F1D30; --card-h:#14263D; --line:#1E3350;
+    --txt:#F1F5F9; --muted:#94A3B8; --green:#4ADE80; --cyan:#22D3EE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:#07111F}
+  body{
+    min-height:100vh; color:var(--txt); font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(34,197,94,.18), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(34,211,238,.12), transparent 60%),
+      linear-gradient(160deg,var(--bg) 0%, #0B1B2E 60%, var(--bg2) 100%);
+  }
+  body::before{ /* rejilla de píxeles sutil */
+    content:""; position:fixed; inset:0; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:32px 32px; mask-image:linear-gradient(to bottom,#000,transparent 70%);
+  }
+  main{position:relative; max-width:520px; margin:0 auto; padding:48px 16px 40px}
+
+  .perfil{text-align:center; margin-bottom:28px}
+  .avatar{
+    width:104px; height:104px; margin:0 auto 16px; border-radius:50%; padding:3px;
+    background:conic-gradient(from 200deg,var(--green),var(--cyan),var(--green));
+  }
+  .avatar > div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--card);display:grid;place-items:center;border:3px solid var(--bg)}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .avatar span{font-weight:800;font-size:34px;color:var(--green)}
+  h1{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .handle{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--green);margin-top:4px}
+  .bio{color:var(--muted);font-size:15px;line-height:1.5;margin:12px auto 0;max-width:380px}
+  .chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .chip{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:#CBD5E1;background:rgba(15,29,48,.6)}
+
+  .seccion{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:26px 4px 10px}
+  .links{display:flex;flex-direction:column;gap:10px}
+  a.link{
+    display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;text-decoration:none;color:var(--txt);
+    background:rgba(15,29,48,.85);border:1px solid var(--line);
+    transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  a.link:hover{transform:translateY(-2px);background:var(--card-h);border-color:#2B4A70}
+  a.link:active{transform:scale(.99)}
+  a.link:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#132842}
+  .tx{flex:1;min-width:0}
+  .tx b{display:block;font-size:15px;font-weight:700;line-height:1.3}
+  .tx small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .flecha{flex:none;color:var(--muted);font-size:18px}
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
+  .tag.gratis{background:rgba(74,222,128,.15);color:var(--green)}
+  .tag.pronto{background:rgba(34,211,238,.15);color:var(--cyan)}
+  .tag.dcto{background:rgba(250,204,21,.15);color:#FACC15}
+
+  a.destacado{
+    background:linear-gradient(135deg,rgba(34,197,94,.22),rgba(34,211,238,.14));
+    border-color:rgba(74,222,128,.55);
+  }
+  a.destacado .ico{background:rgba(74,222,128,.18)}
+  a.destacado:hover{border-color:var(--green)}
+
+  .redes{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
+  .redes a{
+    width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--txt);text-decoration:none;
+    background:rgba(15,29,48,.85);border:1px solid var(--line);transition:transform .15s,border-color .15s;
+  }
+  .redes a:hover{transform:translateY(-2px);border-color:var(--green)}
+  .redes svg{width:20px;height:20px;fill:currentColor}
+  footer{text-align:center;color:#64748B;font-size:12px;margin-top:28px}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ===================== PERFIL ===================== -->
+  <header class="perfil">
+    <div class="avatar"><div>
+      <!-- Pon tu foto como "foto.jpg" en la carpeta principal. Si no existe, se muestran tus iniciales. -->
+      <img src="foto.jpg" alt="Foto de Bryan" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'BC'}))">
+    </div></div>
+    <h1>Bryan Chávez</h1>
+    <p class="handle">@bryancode.pe</p>
+    <p class="bio">Programación, IA y agrotech en español. Te comparto cursos y recursos gratis para que armes tu portafolio. 🌱</p>
+    <div class="chips"><span class="chip">💻 Programación</span><span class="chip">🤖 IA</span><span class="chip">🌾 Agrotech</span><span class="chip">🎓 Becas y cursos</span></div>
+  </header>
+
+  <!-- ===================== CURSOS ===================== -->
+  <p class="seccion">// Cursos</p>
+  <nav class="links">
+    <a class="link destacado" href="https://github.com/bryanchavez03/vision-artificial-desde-cero" target="_blank" rel="noopener">
+      <span class="ico">👁️</span>
+      <span class="tx"><b>Visión Artificial desde Cero <span class="tag gratis">GRATIS</span></b><small>10 módulos en Colab · Python + OpenCV · proyecto agrícola</small></span>
+      <span class="flecha">→</span>
+    </a>
+    <a class="link" href="https://ig.me/m/bryancode.pe" target="_blank" rel="noopener">
+      <span class="ico">🌾</span>
+      <span class="tx"><b>Visión Artificial para Agricultura <span class="tag pronto">PRONTO</span></b><small>Curso intensivo · escríbeme para entrar a la lista de espera</small></span>
+      <span class="flecha">→</span>
+    </a>
+  </nav>
+
+  <!-- ===================== RECURSOS ===================== -->
+  <p class="seccion">// Recursos</p>
+  <nav class="links">
+    <a class="link" href="https://github.com/bryanchavez03" target="_blank" rel="noopener">
+      <span class="ico">📂</span>
+      <span class="tx"><b>Todos mis repos y recursos</b><small>Proyectos, plantillas y material de los reels</small></span>
+      <span class="flecha">→</span>
+    </a>
+    <!-- 👇 Reemplaza PEGA_AQUI_TU_LINK_DE_ORTH por tu enlace completo de afiliado -->
+    <a class="link" href="PEGA_AQUI_TU_LINK_DE_ORTH" target="_blank" rel="noopener sponsored">
+      <span class="ico">🌱</span>
+      <span class="tx"><b>ORTH · asistente agronómico con IA <span class="tag dcto">50% DCTO</span></b><small>Link de afiliado</small></span>
+      <span class="flecha">→</span>
+    </a>
+  </nav>
+
+  <!-- ===================== REDES ===================== -->
+  <div class="redes">
+    <a href="https://www.instagram.com/bryancode.pe/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+    </a>
+    <a href="https://github.com/bryanchavez03" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/bryan-chavez-data" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zm1.8 13.1H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+    </a>
+    <!-- 👇 Reemplaza PEGA_AQUI_TU_FACEBOOK por el link de tu página de Facebook -->
+    <a href="PEGA_AQUI_TU_FACEBOOK" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24"><path d="M24 12.1A12 12 0 1 0 10.1 24v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24A12 12 0 0 0 24 12.1z"/></svg>
+    </a>
+  </div>
+
+  <footer><a href="index.html" style="color:#94A3B8">Ver mi portafolio →</a><br><br>© 2026 Bryan Code · Hecho en Perú 🇵🇪</footer>
+</main>
+</body>
+</html>

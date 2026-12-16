@@ -1,7 +1,7 @@
-# bryanchavez03.github.io
+# Portafolio · Bryan Chávez
 
-Página de links de **Bryan Code** ([@bryancode.pe](https://www.instagram.com/bryancode.pe/)).
+Sitio personal publicado en **https://bryan.iwana.tech**
 
-🌐 https://bryanchavez03.github.io
-
-Para editar los links, abre `index.html`: cada botón es un bloque `<a class="link" ...>`.
+- `index.html` → portafolio
+- `links.html` → página de links para Instagram (bryan.iwana.tech/links)
+- Imágenes en la carpeta principal. Para cambiar una, sube otra con el mismo nombre.

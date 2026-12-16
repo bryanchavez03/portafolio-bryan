@@ -3,153 +3,507 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bryan Code · Links</title>
-<meta name="description" content="Cursos gratis, recursos y redes de Bryan Code (@bryancode.pe): programación, IA y agrotech en español.">
-<meta property="og:title" content="Bryan Code · Cursos y recursos">
-<meta property="og:description" content="Programación, IA y agrotech en español. Cursos gratis en GitHub.">
-<meta name="theme-color" content="#07111F">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2307111F'/><text x='50' y='67' font-size='52' text-anchor='middle' font-family='Arial' font-weight='800' fill='%234ADE80'>BC</text></svg>">
+<title>Bryan Chávez · Agronomía, datos e IA</title>
+<meta name="description" content="Portafolio de Bryan Chávez: estudiante de Ingeniería Agronómica (UNTRM, Perú) que construye software, paquetes R y visión artificial para el agro.">
+<meta property="og:title" content="Bryan Chávez · Agronomía, datos e IA">
+<meta property="og:description" content="Construyo herramientas de datos e IA para el campo y enseño programación en español.">
+<meta name="theme-color" content="#3577F6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%233577F6'/><text x='50' y='68' font-size='54' text-anchor='middle' font-family='Arial' font-weight='900' fill='%23D2FD51'>B</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#07111F; --bg2:#0D2A22; --card:#0F1D30; --card-h:#14263D; --line:#1E3350;
-    --txt:#F1F5F9; --muted:#94A3B8; --green:#4ADE80; --cyan:#22D3EE;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%;background:#07111F}
-  body{
-    min-height:100vh; color:var(--txt); font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-    background:
-      radial-gradient(900px 500px at 85% -10%, rgba(34,197,94,.18), transparent 60%),
-      radial-gradient(700px 500px at -10% 110%, rgba(34,211,238,.12), transparent 60%),
-      linear-gradient(160deg,var(--bg) 0%, #0B1B2E 60%, var(--bg2) 100%);
-  }
-  body::before{ /* rejilla de píxeles sutil */
-    content:""; position:fixed; inset:0; pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-    background-size:32px 32px; mask-image:linear-gradient(to bottom,#000,transparent 70%);
-  }
-  main{position:relative; max-width:520px; margin:0 auto; padding:48px 16px 40px}
+:root{
+  --blue:#3577F6; --blue-d:#2559C9; --lime:#D2FD51; --ink:#101014; --paper:#F5F2EA; --white:#FFFFFF; --muted:#5B5B66;
+  --r:28px;
+  --display:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;background:var(--blue);-webkit-text-size-adjust:100%}
+body{font-family:var(--display);color:var(--ink);background:var(--paper);overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--lime);color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 
-  .perfil{text-align:center; margin-bottom:28px}
-  .avatar{
-    width:104px; height:104px; margin:0 auto 16px; border-radius:50%; padding:3px;
-    background:conic-gradient(from 200deg,var(--green),var(--cyan),var(--green));
-  }
-  .avatar > div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--card);display:grid;place-items:center;border:3px solid var(--bg)}
-  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-  .avatar span{font-weight:800;font-size:34px;color:var(--green)}
-  h1{font-size:24px;font-weight:800;letter-spacing:-.02em}
-  .handle{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--green);margin-top:4px}
-  .bio{color:var(--muted);font-size:15px;line-height:1.5;margin:12px auto 0;max-width:380px}
-  .chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-  .chip{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:#CBD5E1;background:rgba(15,29,48,.6)}
+/* ---------- cursor ---------- */
+.cursor{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);
+  pointer-events:none;z-index:100;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;display:none}
+.cursor.big{width:56px;height:56px;background:rgba(210,253,81,.55)}
+@media (pointer:fine){.cursor{display:block}}
 
-  .seccion{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:26px 4px 10px}
-  .links{display:flex;flex-direction:column;gap:10px}
-  a.link{
-    display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;text-decoration:none;color:var(--txt);
-    background:rgba(15,29,48,.85);border:1px solid var(--line);
-    transition:transform .15s ease,background .15s ease,border-color .15s ease;
-  }
-  a.link:hover{transform:translateY(-2px);background:var(--card-h);border-color:#2B4A70}
-  a.link:active{transform:scale(.99)}
-  a.link:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-  .ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#132842}
-  .tx{flex:1;min-width:0}
-  .tx b{display:block;font-size:15px;font-weight:700;line-height:1.3}
-  .tx small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.35}
-  .flecha{flex:none;color:var(--muted);font-size:18px}
-  .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
-  .tag.gratis{background:rgba(74,222,128,.15);color:var(--green)}
-  .tag.pronto{background:rgba(34,211,238,.15);color:var(--cyan)}
-  .tag.dcto{background:rgba(250,204,21,.15);color:#FACC15}
+/* ---------- nav ---------- */
+nav{position:fixed;top:14px;left:0;right:0;z-index:50}
+nav .bar{max-width:1240px;margin:0 auto;padding:0 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{background:var(--ink);color:var(--lime);font-weight:800;font-size:18px;padding:10px 16px;border-radius:999px;text-decoration:none;letter-spacing:-.01em}
+.menu{display:flex;gap:6px;background:var(--ink);padding:6px;border-radius:999px}
+.menu a{color:var(--white);text-decoration:none;font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
+.menu a:hover{background:var(--lime);color:var(--ink)}
+@media (max-width:640px){.menu a.opt{display:none}}
 
-  a.destacado{
-    background:linear-gradient(135deg,rgba(34,197,94,.22),rgba(34,211,238,.14));
-    border-color:rgba(74,222,128,.55);
-  }
-  a.destacado .ico{background:rgba(74,222,128,.18)}
-  a.destacado:hover{border-color:var(--green)}
+/* ---------- hero ---------- */
+.hero{background:var(--blue);color:var(--white);min-height:100vh;min-height:100svh;position:relative;overflow:hidden;
+  border-radius:0 0 var(--r) var(--r);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 40px}
+.hero h1{font-weight:800;font-size:clamp(56px,12.5vw,196px);line-height:.86;letter-spacing:-.045em;color:var(--lime);position:relative;z-index:2;pointer-events:none}
+.hero h1 .w{display:inline-block;transform:translateY(110%);opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .w:nth-child(2){animation-delay:.08s}.hero h1 .w:nth-child(3){animation-delay:.16s}.hero h1 .w:nth-child(4){animation-delay:.24s}
+@keyframes up{to{transform:none;opacity:1}}
+.hero .sub{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:28px;flex-wrap:wrap;position:relative;z-index:2}
+.hero .sub p{font-size:clamp(18px,2vw,24px);line-height:1.35;max-width:560px;color:#EAF1FF}
+.hero .sub p b{color:var(--lime);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:800;font-size:17px;
+  padding:16px 24px;border-radius:999px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.hero .hint{position:absolute;top:96px;right:24px;z-index:3;color:var(--lime)}
 
-  .redes{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
-  .redes a{
-    width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--txt);text-decoration:none;
-    background:rgba(15,29,48,.85);border:1px solid var(--line);transition:transform .15s,border-color .15s;
-  }
-  .redes a:hover{transform:translateY(-2px);border-color:var(--green)}
-  .redes svg{width:20px;height:20px;fill:currentColor}
-  footer{text-align:center;color:#64748B;font-size:12px;margin-top:28px}
+/* stickers (arrastrables) */
+.st{position:absolute;z-index:4;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(4px 5px 0 rgba(16,16,20,.9));transition:transform .2s}
+.st:hover{transform:rotate(-6deg) scale(1.06)}
+.st.drag{cursor:grabbing;transition:none}
+.st svg{display:block}
+.st.foto{width:150px;height:150px;border-radius:50%;border:4px solid var(--ink);background:var(--lime);overflow:hidden;display:grid;place-items:center;
+  font-weight:800;font-size:44px;color:var(--ink)}
+.st.foto img{width:100%;height:100%;object-fit:cover;pointer-events:none;grid-area:1/1}
+.st.foto .real{opacity:0;transition:opacity .35s}
+.st.foto:hover .real,.st.foto.flip .real{opacity:1}
+.st.foto{display:grid}
+.st.tag{background:var(--white);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:10px 18px;font-weight:800;font-size:18px;white-space:nowrap}
+@media (max-width:720px){.st{transform:scale(.7)}.st.hide-m{display:none}}
 
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- marquee ---------- */
+.mqw{overflow:hidden;padding:28px 0;margin-top:-54px;position:relative;z-index:5}
+.marquee{background:var(--lime);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);overflow:hidden;transform:rotate(-2deg);margin:0 -20px}
+.marquee .track{display:flex;width:max-content;will-change:transform}
+.marquee span{font-weight:800;font-size:clamp(26px,3.4vw,44px);padding:14px 0;white-space:nowrap;letter-spacing:-.02em}
+.marquee span i{font-style:normal;display:inline-block;margin:0 22px;color:var(--blue)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- secciones ---------- */
+section{padding:120px 0}
+.kicker{display:inline-block;background:var(--ink);color:var(--lime);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+h2{font-size:clamp(44px,7vw,104px);font-weight:800;letter-spacing:-.04em;line-height:.92}
+
+/* sobre mí */
+.about .big{max-width:none;font-size:clamp(28px,3.6vw,52px);line-height:1.12;letter-spacing:-.025em;font-weight:600;max-width:1100px}
+.about .big mark{background:var(--lime);padding:0 .12em;border-radius:8px;color:var(--ink)}
+.about .big .bl{color:var(--blue)}
+.aboutg{display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:center}
+.fotocampo{position:relative;transform:rotate(2.5deg);transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.fotocampo:hover{transform:rotate(-1deg) scale(1.03)}
+.fotocampo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:30% 50%;border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink)}
+.fotocampo figcaption{position:absolute;left:-14px;bottom:22px;background:var(--lime);border:2px solid var(--ink);padding:8px 12px;border-radius:999px;font-size:11px;transform:rotate(-4deg)}
+.brasil{margin-top:44px;font-size:clamp(18px,1.8vw,22px);line-height:1.45;max-width:900px;border-left:6px solid var(--blue);padding-left:18px}
+@media (max-width:860px){.aboutg{grid-template-columns:1fr}.fotocampo{max-width:360px}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.stat{background:var(--white);border:3px solid var(--ink);border-radius:22px;padding:24px;box-shadow:5px 5px 0 var(--ink)}
+.stat b{display:block;font-size:clamp(40px,5vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--blue)}
+.stat span{display:block;margin-top:10px;font-size:16px;color:var(--muted);line-height:1.35}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* proyectos */
+.work{background:var(--ink);color:var(--white);border-radius:var(--r)}
+.work h2{color:var(--white)}
+.work .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:56px}
+.work .head p{color:#B9B9C4;max-width:380px;font-size:18px;line-height:1.4}
+.stackc{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:28px;padding-bottom:40px}
+.card{position:sticky;top:calc(92px + var(--i) * 16px);border-radius:28px;padding:34px;min-height:440px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;
+  color:var(--ink);border:3px solid var(--ink);overflow:hidden;transform-origin:50% 0;will-change:transform;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.card.c-blue{background:var(--blue);color:var(--white)} .card.c-lime{background:var(--lime)} .card.c-paper{background:var(--paper)} .card.c-white{background:var(--white)}
+.card .txt{display:flex;flex-direction:column}
+.card .top{display:flex;align-items:center;gap:12px}
+.card .num{font-family:var(--mono);font-size:14px;font-weight:700;opacity:.7}
+.estado{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:2px solid currentColor;white-space:nowrap}
+.card h3{font-size:clamp(40px,5vw,72px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin:auto 0 14px;padding-top:40px}
+.card p{font-size:17px;line-height:1.45;opacity:.92}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tags span{font-family:var(--mono);font-size:12px;font-weight:500;padding:5px 10px;border-radius:8px;background:rgba(16,16,20,.08)}
+.c-blue .tags span{background:rgba(255,255,255,.16)}
+.card .links{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap}
+.card .links a{font-weight:800;font-size:15px;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+.card .links a:hover{opacity:.7}
+/* pantalla del proyecto: muestra la imagen si existe; si no, la ilustración */
+.card .vis{position:relative;border:3px solid var(--ink);border-radius:20px;background:rgba(255,255,255,.35);overflow:hidden;display:grid;place-items:center;min-height:260px}
+.c-blue .vis{background:rgba(255,255,255,.14)}
+.card .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .vis img{transform:scale(1.05)}
+.card .vis img.plogo{object-fit:contain;padding:22px;background:var(--white)}
+.card .vis img.plogo.dark{background:#0B0B0D}
+.card .vis svg{width:46%;max-width:190px;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .vis svg{transform:rotate(-10deg) scale(1.1)}
+@media (max-width:760px){.card{grid-template-columns:1fr;min-height:0;padding:24px;top:calc(76px + var(--i) * 10px)}.card .vis{min-height:170px;order:-1}.card h3{padding-top:18px}}
+
+/* trayectoria: scroll horizontal fijado */
+.hpin{position:relative;padding:0}
+.hpin .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:40px}
+.htrack{display:flex;gap:22px;padding:0 24px 0 max(24px,calc((100vw - 1240px)/2 + 24px));width:max-content;will-change:transform}
+.hcard{width:min(80vw,400px);height:clamp(420px,62vh,540px);flex:none;border:3px solid var(--ink);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;
+  text-decoration:none;color:inherit;box-shadow:6px 6px 0 var(--ink);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.hcard:hover{transform:rotate(-2deg) translateY(-6px)}
+.hcard:nth-child(4n+1){background:var(--lime)} .hcard:nth-child(4n+2){background:var(--blue);color:var(--white)}
+.hcard:nth-child(4n+3){background:var(--white)} .hcard:nth-child(4n){background:var(--ink);color:var(--paper)}
+.amedia{position:relative;height:46%;flex:none;border-bottom:3px solid var(--ink);overflow:hidden;background:var(--paper);display:grid;place-items:center}
+.amedia img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.hcard:hover .amedia img{transform:scale(1.08)}
+.amedia.ico svg{width:42%;max-height:70%;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.hcard:hover .amedia.ico svg{transform:rotate(-10deg) scale(1.12)}
+.amedia .cred{position:absolute;right:8px;bottom:8px;font-family:var(--mono);font-size:10px;background:rgba(16,16,20,.7);color:#fff;padding:3px 7px;border-radius:6px}
+.abody{padding:22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.hcard .when{font-family:var(--mono);font-size:13px;font-weight:700;opacity:.7}
+.hcard h4{font-size:clamp(26px,2.4vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.hcard small{display:block;font-size:16px;opacity:.85;line-height:1.4}
+.hcard .tipo{margin-top:auto;align-self:flex-start;font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;border:2px solid currentColor;padding:7px 11px;border-radius:999px}
+.hpin .bar{height:6px;background:rgba(16,16,20,.12);border-radius:9px;overflow:hidden;margin:0 24px;max-width:1192px;align-self:center;width:calc(100% - 48px)}
+.hpin .bar i{display:block;height:100%;width:0;background:var(--ink)}
+
+/* rastro de píxeles en el hero */
+#trail{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero h1 .l{display:inline-block;transition:transform .35s cubic-bezier(.2,1.6,.4,1);pointer-events:auto}
+.hero h1 .l:hover{transform:translateY(-14px) rotate(-6deg)}
+
+/* selector de color */
+.picker{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;background:var(--ink);padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.picker span{font-family:var(--mono);font-size:11px;color:#fff;text-transform:uppercase;letter-spacing:.08em}
+.picker button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;cursor:pointer;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);transition:transform .2s}
+.picker button:hover{transform:scale(1.18)}
+.picker button[aria-pressed="true"]{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:640px){.picker{padding:6px 8px;gap:6px;right:10px;bottom:10px}.picker span{display:none}.picker button{width:22px;height:22px}}
+
+/* stack */
+.stack{padding-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.chips span{font-weight:800;font-size:clamp(18px,2vw,26px);padding:12px 22px;border-radius:999px;border:3px solid var(--ink);background:var(--white);
+  transition:transform .2s,background .2s}
+.chips span:nth-child(3n+1):hover{background:var(--lime)} .chips span:nth-child(3n+2):hover{background:var(--blue);color:var(--white)} .chips span:nth-child(3n):hover{background:var(--ink);color:var(--lime)}
+.chips span:hover{transform:rotate(-4deg) translateY(-3px)}
+
+/* contacto */
+.contact{background:var(--lime);border-radius:var(--r) var(--r) 0 0;border-top:3px solid var(--ink);text-align:center;padding:120px 0 60px}
+.contact h2{font-size:clamp(64px,13vw,210px);line-height:.85}
+.contact p{font-size:clamp(18px,2vw,24px);max-width:620px;margin:26px auto 36px;line-height:1.4}
+.contact .btn{background:var(--ink);color:var(--lime);font-size:clamp(16px,2vw,22px)}
+.redes{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:44px}
+.redes a{font-weight:800;text-decoration:none;padding:12px 20px;border:3px solid var(--ink);border-radius:999px;background:var(--white);transition:background .2s,color .2s}
+.redes a:hover{background:var(--blue);color:var(--white)}
+footer{background:var(--lime);padding:24px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;text-transform:uppercase}
+
+/* aparecer al hacer scroll */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .card{position:relative;top:0}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .w{transform:none;opacity:1}.rv{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<main>
+<div class="cursor" id="cursor"></div>
+<div class="picker" role="group" aria-label="Cambiar colores">
+  <span>Color</span>
+  <button style="--a:#3577F6;--b:#D2FD51" data-c="#3577F6,#D2FD51" aria-pressed="true" aria-label="Azul y lima"></button>
+  <button style="--a:#FF5A36;--b:#FFE14D" data-c="#FF5A36,#FFE14D" aria-pressed="false" aria-label="Naranja y amarillo"></button>
+  <button style="--a:#1F7A4D;--b:#FFB8E0" data-c="#1F7A4D,#FFB8E0" aria-pressed="false" aria-label="Verde y rosado"></button>
+  <button style="--a:#6B3CF0;--b:#7CF5D9" data-c="#6B3CF0,#7CF5D9" aria-pressed="false" aria-label="Morado y menta"></button>
+</div>
 
-  <!-- ===================== PERFIL ===================== -->
-  <header class="perfil">
-    <div class="avatar"><div>
-      <!-- Pon tu foto como "foto.jpg" en la carpeta principal. Si no existe, se muestran tus iniciales. -->
-      <img src="../foto.jpg" alt="Foto de Bryan" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'BC'}))">
-    </div></div>
-    <h1>Bryan Chávez</h1>
-    <p class="handle">@bryancode.pe</p>
-    <p class="bio">Programación, IA y agrotech en español. Te comparto cursos y recursos gratis para que armes tu portafolio. 🌱</p>
-    <div class="chips"><span class="chip">💻 Programación</span><span class="chip">🤖 IA</span><span class="chip">🌾 Agrotech</span><span class="chip">🎓 Becas y cursos</span></div>
-  </header>
+<nav>
+  <div class="bar">
+    <a class="logo" href="#inicio">bryan.</a>
+    <div class="menu">
+      <a href="#proyectos">Proyectos</a>
+      <a class="opt" href="#sobre-mi">Sobre mí</a>
+      <a class="opt" href="#servicios">Lo que hago</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
 
-  <!-- ===================== CURSOS ===================== -->
-  <p class="seccion">// Cursos</p>
-  <nav class="links">
-    <a class="link destacado" href="https://github.com/bryanchavez03/vision-artificial-desde-cero" target="_blank" rel="noopener">
-      <span class="ico">👁️</span>
-      <span class="tx"><b>Visión Artificial desde Cero <span class="tag gratis">GRATIS</span></b><small>10 módulos en Colab · Python + OpenCV · proyecto agrícola</small></span>
-      <span class="flecha">→</span>
-    </a>
-    <a class="link" href="https://ig.me/m/bryancode.pe" target="_blank" rel="noopener">
-      <span class="ico">🌾</span>
-      <span class="tx"><b>Visión Artificial para Agricultura <span class="tag pronto">PRONTO</span></b><small>Curso intensivo · escríbeme para entrar a la lista de espera</small></span>
-      <span class="flecha">→</span>
-    </a>
-  </nav>
+<!-- ================= HERO ================= -->
+<header class="hero" id="inicio">
+  <canvas id="trail"></canvas>
+  <p class="mono hint">← Arrastra las cosas</p>
 
-  <!-- ===================== RECURSOS ===================== -->
-  <p class="seccion">// Recursos</p>
-  <nav class="links">
-    <a class="link" href="https://github.com/bryanchavez03" target="_blank" rel="noopener">
-      <span class="ico">📂</span>
-      <span class="tx"><b>Todos mis repos y recursos</b><small>Proyectos, plantillas y material de los reels</small></span>
-      <span class="flecha">→</span>
-    </a>
-    <!-- 👇 Reemplaza PEGA_AQUI_TU_LINK_DE_ORTH por tu enlace completo de afiliado -->
-    <a class="link" href="PEGA_AQUI_TU_LINK_DE_ORTH" target="_blank" rel="noopener sponsored">
-      <span class="ico">🌱</span>
-      <span class="tx"><b>ORTH · asistente agronómico con IA <span class="tag dcto">50% DCTO</span></b><small>Link de afiliado</small></span>
-      <span class="flecha">→</span>
-    </a>
-  </nav>
-
-  <!-- ===================== REDES ===================== -->
-  <div class="redes">
-    <a href="https://www.instagram.com/bryancode.pe/" target="_blank" rel="noopener" aria-label="Instagram">
-      <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
-    </a>
-    <a href="https://github.com/bryanchavez03" target="_blank" rel="noopener" aria-label="GitHub">
-      <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
-    </a>
-    <a href="https://www.linkedin.com/in/bryan-chavez-data" target="_blank" rel="noopener" aria-label="LinkedIn">
-      <svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zm1.8 13.1H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
-    </a>
-    <!-- 👇 Reemplaza PEGA_AQUI_TU_FACEBOOK por el link de tu página de Facebook -->
-    <a href="PEGA_AQUI_TU_FACEBOOK" target="_blank" rel="noopener" aria-label="Facebook">
-      <svg viewBox="0 0 24 24"><path d="M24 12.1A12 12 0 1 0 10.1 24v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24A12 12 0 0 0 24 12.1z"/></svg>
-    </a>
+  <!-- Stickers arrastrables -->
+  <div class="st foto" style="top:11%;left:76%" aria-hidden="true">
+    <img src="foto-caricatura.jpg" alt=""><img class="real" src="foto.jpg" alt="">
+  </div>
+  <div class="st tag" style="top:22%;left:8%">Hola, soy Bryan</div>
+  <div class="st tag hide-m" style="top:40%;left:82%;background:var(--lime)">Chachapoyas, Perú</div>
+  <!-- hoja -->
+  <div class="st" style="top:34%;left:30%" aria-hidden="true">
+    <svg width="110" height="110" viewBox="0 0 100 100"><path d="M50 92C18 80 10 46 30 22 40 10 64 6 84 8c4 24-2 52-18 68-5 5-10 10-16 16z" style="fill:var(--lime)" stroke="#101014" stroke-width="5" stroke-linejoin="round"/><path d="M50 92C50 66 58 40 76 18" fill="none" stroke="#101014" stroke-width="5" stroke-linecap="round"/><path d="M53 64l-16-8M58 46l-12-8" stroke="#101014" stroke-width="5" stroke-linecap="round"/></svg>
+  </div>
+  <!-- ojo / visión artificial -->
+  <div class="st hide-m" style="top:14%;left:42%" aria-hidden="true">
+    <svg width="120" height="84" viewBox="0 0 120 84"><rect x="4" y="4" width="112" height="76" rx="18" fill="#fff" stroke="#101014" stroke-width="5"/><path d="M18 42c12-18 26-26 42-26s30 8 42 26c-12 18-26 26-42 26S30 60 18 42z" style="fill:var(--lime)" stroke="#101014" stroke-width="5"/><circle cx="60" cy="42" r="13" fill="#101014"/><circle cx="65" cy="37" r="4" fill="#fff"/></svg>
+  </div>
+  <!-- llave R -->
+  <div class="st" style="top:56%;left:70%" aria-hidden="true">
+    <svg width="96" height="96" viewBox="0 0 100 100"><path d="M50 4l40 23v46L50 96 10 73V27z" fill="#101014" stroke="#101014" stroke-width="4" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle" font-family="Arial" font-weight="900" font-size="46" style="fill:var(--lime)">R</text></svg>
+  </div>
+  <!-- chip -->
+  <div class="st hide-m" style="top:60%;left:14%" aria-hidden="true">
+    <svg width="96" height="96" viewBox="0 0 100 100"><g stroke="#101014" stroke-width="5" stroke-linecap="round"><path d="M34 8v12M50 8v12M66 8v12M34 80v12M50 80v12M66 80v12M8 34h12M8 50h12M8 66h12M80 34h12M80 50h12M80 66h12"/></g><rect x="20" y="20" width="60" height="60" rx="10" fill="#fff" stroke="#101014" stroke-width="5"/><text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" style="fill:var(--blue)">IA</text></svg>
   </div>
 
-  <footer><a href="/" style="color:#94A3B8">Ver mi portafolio →</a><br><br>© 2026 Bryan Code · Hecho en Perú 🇵🇪</footer>
-</main>
+  <div class="wrap">
+    <h1><span class="w">Código</span> <span class="w">que</span><br><span class="w">entiende</span> <span class="w">el campo.</span></h1>
+    <div class="sub">
+      <p>Estudiante de <b>Ingeniería Agronómica</b> en la UNTRM. Construyo paquetes R, apps y visión artificial para el agro, y enseño programación en español a más de 1.700 personas.</p>
+      <a class="btn" href="#proyectos">Ver proyectos ↓</a>
+    </div>
+  </div>
+</header>
+
+<div class="mqw" aria-hidden="true"><div class="marquee">
+  <div class="track">
+    <span>Python<i>✦</i>R<i>✦</i>Visión artificial<i>✦</i>Shiny<i>✦</i>Inteligencia artificial<i>✦</i>Agrotech<i>✦</i>Diseño experimental<i>✦</i>IoT<i>✦</i></span>
+    <span>Python<i>✦</i>R<i>✦</i>Visión artificial<i>✦</i>Shiny<i>✦</i>Inteligencia artificial<i>✦</i>Agrotech<i>✦</i>Diseño experimental<i>✦</i>IoT<i>✦</i></span>
+  </div>
+</div></div>
+
+<!-- ================= SOBRE MÍ ================= -->
+<section class="about" id="sobre-mi">
+  <div class="wrap">
+    <span class="kicker mono rv">Sobre mí</span>
+    <div class="aboutg">
+    <p class="big rv">Vengo del campo y del código. Uso <mark>datos e inteligencia artificial</mark> para que investigadores y agricultores tomen mejores decisiones, desde el análisis de un ensayo hasta <span class="bl">la foto de un plantón</span>. Comparto todo lo que aprendo en <span class="bl">@bryancode.pe</span>.</p>
+    <figure class="fotocampo rv"><img src="campo.jpg" alt="Bryan frente a una estación hidrológica automática en Rioja, San Martín" loading="lazy"><figcaption class="mono">En campo · Estación hidrológica La Naciente</figcaption></figure>
+    </div>
+    <p class="brasil rv">Estudié en la <b>USP</b> y la <b>UNAERP</b> (Brasil) y participé en <b>4 hackatones</b> de agro e innovación: Hacka-USP, Agrohacka Sebrae, Agro Hacka y Supply Chain Management.</p>
+    <div class="stats">
+      <div class="stat rv"><b>4</b><span>hackatones internacionales en Brasil</span></div>
+      <div class="stat rv"><b>2</b><span>paquetes R propios para el agro</span></div>
+      <div class="stat rv"><b>+75k</b><span>visualizaciones al mes en @bryancode.pe</span></div>
+      <div class="stat rv"><b>2</b><span>países: Perú y Brasil (USP · UNAERP)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROYECTOS ================= -->
+<section class="work" id="proyectos">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kicker mono" style="background:var(--lime);color:var(--ink)">Proyectos</span><h2 class="rv">Lo que<br>construyo.</h2></div>
+      <p class="rv">Herramientas reales para problemas del agro peruano: datos de campo, ensayos, viveros e IA.</p>
+    </div>
+
+    <div class="stackc">
+      <article class="card c-lime" style="--i:0">
+        <div class="txt">
+        <div class="top"><span class="num">01</span><span class="estado">Publicado en CRAN</span></div>
+        <h3>InkAgro</h3>
+        <p>Paquete R que detecta el diseño experimental de tus datos y hace el análisis completo: limpieza, ANOVA y comparación de medias.</p>
+        <div class="tags"><span>R</span><span>ANOVA</span><span>Tukey · emmeans</span><span>CI/CD</span></div>
+        <div class="links"><a href="https://cran.r-project.org/package=InkAgro" target="_blank" rel="noopener">Ver en CRAN ↗</a></div>
+        </div>
+        <div class="vis"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l38 22v44L50 94 12 72V28z" style="fill:var(--blue)" stroke="#101014" stroke-width="4"/></svg><img class="plogo dark" src="inkagro.png" alt="" loading="lazy" onerror="this.remove()"></div>
+      </article>
+      <article class="card c-blue" style="--i:1">
+        <div class="txt">
+        <div class="top"><span class="num">02</span><span class="estado">App en línea</span></div>
+        <h3>Saywa</h3>
+        <p>Paquete R y app web que lleva el croquis del experimento al terreno real: parcelas georreferenciadas, mapas y exportación al celular.</p>
+        <div class="tags"><span>R</span><span>Shiny</span><span>GIS</span><span>Inkaverse</span></div>
+        <div class="links"><a href="https://bryxnchavex.shinyapps.io/saywa/" target="_blank" rel="noopener">Abrir la app ↗</a><a href="https://github.com/bryanchavez03/saywa" target="_blank" rel="noopener">Código ↗</a></div>
+        </div>
+        <div class="vis"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" style="fill:var(--lime)" stroke="#101014" stroke-width="4"/><path d="M50 22v56M22 50h56" stroke="#101014" stroke-width="4"/></svg><img class="plogo" src="saywa.png" alt="" loading="lazy" onerror="this.remove()"></div>
+      </article>
+      <article class="card c-white" style="--i:2">
+        <div class="txt">
+        <div class="top"><span class="num">03</span><span class="estado">En postulación</span></div>
+        <h3>VISOR-Palm</h3>
+        <p>Visión artificial con celular y drones para evaluar plantones de palma aceitera, del vivero al campo. Proyecto entre la UNTRM, la UNU e Innova Palma; participo como personal técnico.</p>
+        <div class="tags"><span>Visión artificial</span><span>Drones</span><span>IoT</span><span>I+D+i</span></div>
+        </div>
+        <div class="vis"><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="4" y="4" width="112" height="76" rx="18" style="fill:var(--lime)" stroke="#101014" stroke-width="5"/><circle cx="60" cy="42" r="16" fill="#101014"/></svg><img src="visor-palm.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+      </article>
+      <article class="card c-paper" style="--i:3">
+        <div class="txt">
+        <div class="top"><span class="num">04</span><span class="estado">En desarrollo</span></div>
+        <h3>Muju IA</h3>
+        <p>"Un agrónomo en la mano": asistente de IA agronómica para agricultores y estudiantes, pensado para funcionar con y sin internet en zonas rurales.</p>
+        <div class="tags"><span>LLM</span><span>RAG</span><span>Visión</span><span>Voz</span></div>
+        </div>
+        <div class="vis"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="58" rx="30" ry="22" fill="#A0622D" stroke="#101014" stroke-width="4"/><path d="M50 36V12M50 22c-10-8-20-6-24 0 8 6 18 6 24 0zM50 18c8-8 18-8 22-2-6 6-16 7-22 2z" style="fill:var(--lime)" stroke="#101014" stroke-width="4"/></svg><img src="muju.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+      </article>
+      <article class="card c-blue" style="--i:4">
+        <div class="txt">
+        <div class="top"><span class="num">05</span><span class="estado">Prototipo</span></div>
+        <h3>EDDI</h3>
+        <p>Un compañero con pantalla que conversa por voz con inteligencia artificial y funciona solo, por Wi-Fi. Incluye una versión "jardinero" con sensor de humedad.</p>
+        <div class="tags"><span>Hardware</span><span>IA de voz</span><span>Sensores</span></div>
+        </div>
+        <div class="vis"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="20" width="72" height="56" rx="14" fill="#fff" stroke="#101014" stroke-width="4"/><circle cx="38" cy="46" r="6" fill="#101014"/><circle cx="62" cy="46" r="6" fill="#101014"/><path d="M40 60q10 8 20 0" fill="none" stroke="#101014" stroke-width="4" stroke-linecap="round"/></svg><img class="plogo dark" src="eddi.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+      </article>
+      <article class="card c-lime" style="--i:5">
+        <div class="txt">
+        <div class="top"><span class="num">06</span><span class="estado">Open source</span></div>
+        <h3>Visión Artificial desde Cero</h3>
+        <p>Curso gratuito en español: 10 módulos en Google Colab que terminan midiendo la cobertura verde de un cultivo.</p>
+        <div class="tags"><span>Python</span><span>OpenCV</span><span>YOLO</span><span>Docencia</span></div>
+        <div class="links"><a href="https://github.com/bryanchavez03/vision-artificial-desde-cero" target="_blank" rel="noopener">Ver el curso ↗</a></div>
+        </div>
+        <div class="vis"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="12" width="76" height="76" rx="16" fill="#fff" stroke="#101014" stroke-width="4"/><path d="M30 64l14-18 10 12 8-10 10 16" fill="none" style="stroke:var(--blue)" stroke-width="6" stroke-linejoin="round"/></svg><img src="curso-vision.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LO QUE HAGO ================= -->
+<section class="hpin" id="servicios">
+  <div class="sticky">
+    <div class="wrap"><span class="kicker mono">Lo que hago</span><h2>Datos, mapas<br>e IA para el agro.</h2></div>
+    <div class="htrack" id="htrack">
+        <a class="hcard" href="#proyectos"><div class="amedia"><img src="mapa-fapar.jpg" alt="" loading="lazy"><span class="cred">Imagen de referencia</span></div><div class="abody"><span class="when">01</span><h4>Geolocalización y teledetección</h4><small>Llevo los experimentos al mapa: parcelas georreferenciadas, SIG e índices de vegetación desde satélite.</small><span class="tipo">Ver: Saywa →</span></div></a>
+        <a class="hcard" href="#proyectos"><div class="amedia"><img src="mapa-humedad.jpg" alt="" loading="lazy"><span class="cred">Imagen: ESA / Copernicus</span></div><div class="abody"><span class="when">02</span><h4>Análisis de datos</h4><small>Diseño experimental, ANOVA y estadística automatizada para que la investigación agrícola sea más rápida.</small><span class="tipo">Ver: InkAgro →</span></div></a>
+        <a class="hcard" href="#proyectos"><div class="amedia ico"><svg viewBox="0 0 120 84"><rect x="4" y="4" width="112" height="76" rx="18" fill="#fff" stroke="#101014" stroke-width="5"/><path d="M18 42c12-18 26-26 42-26s30 8 42 26c-12 18-26 26-42 26S30 60 18 42z" style="fill:var(--lime)" stroke="#101014" stroke-width="5"/><circle cx="60" cy="42" r="13" fill="#101014"/></svg></div><div class="abody"><span class="when">03</span><h4>Visión artificial</h4><small>Modelos que ven, cuentan y miden plantas, frutos o plantones desde una foto o un dron.</small><span class="tipo">Ver: VISOR-Palm →</span></div></a>
+        <a class="hcard" href="#proyectos"><div class="amedia ico"><svg viewBox="0 0 100 100"><g stroke="#101014" stroke-width="5" stroke-linecap="round"><path d="M34 8v12M50 8v12M66 8v12M34 80v12M50 80v12M66 80v12M8 34h12M8 50h12M8 66h12M80 34h12M80 50h12M80 66h12"/></g><rect x="20" y="20" width="60" height="60" rx="10" fill="#fff" stroke="#101014" stroke-width="5"/><text x="50" y="59" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" style="fill:var(--blue)">IA</text></svg></div><div class="abody"><span class="when">04</span><h4>Inteligencia artificial</h4><small>Asistentes con IA que entienden el agro y funcionan incluso sin internet.</small><span class="tipo">Ver: Muju IA · EDDI →</span></div></a>
+        <a class="hcard" href="#proyectos"><div class="amedia ico"><svg viewBox="0 0 100 100"><rect x="8" y="16" width="84" height="64" rx="10" fill="#fff" stroke="#101014" stroke-width="5"/><path d="M8 32h84" stroke="#101014" stroke-width="5"/><path d="M36 50l-10 9 10 9M64 50l10 9-10 9" fill="none" style="stroke:var(--blue)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="abody"><span class="when">05</span><h4>Software y apps</h4><small>Webs, apps y herramientas a medida, de la idea a la publicación.</small><span class="tipo">Ver: Saywa · este sitio →</span></div></a>
+        <a class="hcard" href="#proyectos"><div class="amedia ico"><svg viewBox="0 0 100 100"><path d="M10 40l40-20 40 20-40 20z" style="fill:var(--lime)" stroke="#101014" stroke-width="5" stroke-linejoin="round"/><path d="M26 48v18c0 8 48 8 48 0V48" fill="#fff" stroke="#101014" stroke-width="5"/><path d="M90 40v24" stroke="#101014" stroke-width="5" stroke-linecap="round"/></svg></div><div class="abody"><span class="when">06</span><h4>Enseñanza</h4><small>Explico programación e IA en español para que cualquiera pueda empezar.</small><span class="tipo">Ver: @bryancode.pe · curso →</span></div></a>
+    </div>
+    <div class="bar"><i id="hbar"></i></div>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section class="stack">
+  <div class="wrap">
+    <span class="kicker mono rv">Herramientas</span>
+    <div class="chips rv">
+      <span>Python</span><span>R</span><span>Shiny</span><span>OpenCV</span><span>YOLO</span><span>SQL</span><span>Next.js</span><span>Git</span><span>Quarto</span><span>Diseño experimental</span><span>LLMs</span><span>QGIS</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <h2 class="rv">¿Hablamos?</h2>
+    <p class="rv">Para proyectos de datos o IA en el agro, colaboraciones de investigación o charlas, escríbeme.</p>
+    <a class="btn rv" href="mailto:7366989122@untrm.edu.pe">7366989122@untrm.edu.pe</a>
+    <div class="redes">
+      <a href="https://www.linkedin.com/in/bryan-chavez-data" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/bryanchavez03" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.instagram.com/bryancode.pe/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://orcid.org/0009-0008-9446-3351" target="_blank" rel="noopener">ORCID</a>
+      <a href="links.html">Todos mis links</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap"><span>© 2026 Bryan Chávez Velaisosa</span><span>Hecho en Chachapoyas, Perú</span></div>
+</footer>
+
+<script>
+(() => {
+  const fine = matchMedia('(pointer:fine)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Cursor
+  const c = document.getElementById('cursor');
+  if (fine) {
+    addEventListener('mousemove', e => { c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px'; });
+    document.querySelectorAll('a, .st, .card, .hcard, .picker button').forEach(el => {
+      el.addEventListener('mouseenter', () => c.classList.add('big'));
+      el.addEventListener('mouseleave', () => c.classList.remove('big'));
+    });
+  }
+
+  document.querySelector('.st.foto').addEventListener('click', e => e.currentTarget.classList.toggle('flip'));
+
+  // Stickers arrastrables
+  document.querySelectorAll('.st').forEach(st => {
+    let sx, sy, ox, oy;
+    st.addEventListener('pointerdown', e => {
+      st.setPointerCapture(e.pointerId); st.classList.add('drag');
+      sx = e.clientX; sy = e.clientY; ox = st.offsetLeft; oy = st.offsetTop;
+      st.style.zIndex = 6;
+    });
+    st.addEventListener('pointermove', e => {
+      if (!st.classList.contains('drag')) return;
+      st.style.left = ox + e.clientX - sx + 'px';
+      st.style.top = oy + e.clientY - sy + 'px';
+    });
+    const end = () => st.classList.remove('drag');
+    st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  });
+
+  // Letras del título que saltan al pasar el mouse
+  document.querySelectorAll('.hero h1 .w').forEach(w => {
+    w.innerHTML = [...w.textContent].map(ch => ch === ' ' ? ' ' : `<span class="l">${ch}</span>`).join('');
+  });
+
+  // Rastro de píxeles (como una imagen que se va pintando)
+  const cv = document.getElementById('trail'), hero = document.querySelector('.hero'), cx = cv.getContext('2d');
+  const G = 28, cells = [];
+  const fit = () => { const d = devicePixelRatio || 1; cv.width = hero.clientWidth * d; cv.height = hero.clientHeight * d; cx.setTransform(d,0,0,d,0,0); };
+  fit(); addEventListener('resize', fit);
+  const paint = (x, y) => {
+    const r = hero.getBoundingClientRect(), gx = Math.floor((x - r.left) / G) * G, gy = Math.floor((y - r.top) / G) * G;
+    cells.push({x: gx, y: gy, t: 1, c: Math.random() < .7 ? 'lime' : 'white'});
+  };
+  hero.addEventListener('pointermove', e => paint(e.clientX, e.clientY));
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  (function draw(){
+    cx.clearRect(0, 0, cv.width, cv.height);
+    const lime = css('--lime');
+    for (let i = cells.length - 1; i >= 0; i--) {
+      const p = cells[i]; p.t -= .018;
+      if (p.t <= 0) { cells.splice(i, 1); continue; }
+      cx.globalAlpha = p.t * .9; cx.fillStyle = p.c === 'lime' ? lime : '#ffffff';
+      const s = (G - 4) * (.4 + .6 * p.t); cx.fillRect(p.x + (G - s) / 2, p.y + (G - s) / 2, s, s);
+    }
+    cx.globalAlpha = 1; requestAnimationFrame(draw);
+  })();
+
+  // Selector de colores
+  document.querySelectorAll('.picker button').forEach(b => b.addEventListener('click', () => {
+    const [a, l] = b.dataset.c.split(',');
+    document.documentElement.style.setProperty('--blue', a);
+    document.documentElement.style.setProperty('--lime', l);
+    document.querySelector('meta[name=theme-color]').content = a;
+    document.querySelectorAll('.picker button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    try { localStorage.setItem('paleta', b.dataset.c); } catch (e) {}
+  }));
+  try { const g = localStorage.getItem('paleta'); if (g) document.querySelector(`.picker button[data-c="${g}"]`)?.click(); } catch (e) {}
+
+  // Scroll: tarjetas apiladas, trayectoria horizontal y cinta que reacciona a la velocidad
+  const cards = [...document.querySelectorAll('.card')];
+  const hpin = document.getElementById('servicios'), track = document.getElementById('htrack'), hbar = document.getElementById('hbar');
+  const mq = document.querySelector('.marquee .track');
+  const sizePin = () => { hpin.style.height = (track.scrollWidth - innerWidth + innerHeight) + 'px'; };
+  if (!reduce) { sizePin(); addEventListener('resize', sizePin); } else { hpin.querySelector('.sticky').style.cssText = 'position:static;height:auto;padding:100px 0'; track.parentElement.style.overflowX = 'auto'; }
+  let lastY = scrollY, vel = 0, mx = 0, dir = 1;
+  (function loop(){
+    const y = scrollY; vel += ((y - lastY) - vel) * .1; if (y !== lastY) dir = y > lastY ? 1 : -1; lastY = y;
+    if (!reduce) {
+      // tarjetas: las de atrás se achican y oscurecen cuando la siguiente las tapa
+      cards.forEach((c, i) => {
+        const nx = cards[i + 1]; if (!nx) return;
+        const top = c.getBoundingClientRect().top, ntop = nx.getBoundingClientRect().top;
+        const k = Math.min(Math.max(1 - (ntop - top) / c.offsetHeight, 0), 1);
+        c.style.transform = `scale(${1 - k * .06})`; c.style.filter = `brightness(${1 - k * .25})`;
+      });
+      // trayectoria horizontal
+      const r = hpin.getBoundingClientRect(), max = hpin.offsetHeight - innerHeight;
+      const p = Math.min(Math.max(-r.top / max, 0), 1);
+      track.style.transform = `translateX(${-p * (track.scrollWidth - innerWidth)}px)`; hbar.style.width = p * 100 + '%';
+      // cinta
+      mx -= (1.2 + Math.abs(vel) * .35) * dir; const w = mq.scrollWidth / 2;
+      if (mx <= -w) mx += w; if (mx > 0) mx -= w; mq.style.transform = `translateX(${mx}px)`;
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  // Aparecer al hacer scroll
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+})();
+</script>
 </body>
 </html>
